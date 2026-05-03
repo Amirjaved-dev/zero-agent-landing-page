@@ -4,12 +4,12 @@ import { useState } from "react";
 import { SpikeMark } from "./SpikeMark";
 
 const navLinks = [
-  "Product",
-  "Solutions",
-  "Use Cases",
-  "Pricing",
-  "Research",
-  "Company",
+  "Framework",
+  "Features",
+  "Quickstart",
+  "Sponsors",
+  "Docs",
+  "GitHub",
 ];
 
 export function TopNav() {
@@ -24,7 +24,19 @@ export function TopNav() {
             className="text-ink"
             style={{ fontFamily: "var(--font-serif)", fontSize: "20px" }}
           >
-            Claude
+            ZeroAgent
+          </span>
+          <span
+            className="bg-primary text-on-primary rounded-pill px-2.5 py-0.5 ml-1"
+            style={{
+              fontFamily: "var(--font-sans)",
+              fontSize: "10px",
+              fontWeight: 500,
+              letterSpacing: "1.5px",
+              textTransform: "uppercase",
+            }}
+          >
+            Alpha
           </span>
         </div>
 
@@ -32,7 +44,7 @@ export function TopNav() {
           {navLinks.map((link) => (
             <a
               key={link}
-              href="#"
+              href={`#${link.toLowerCase()}`}
               className="text-muted hover:text-ink transition-colors"
               style={{
                 fontFamily: "var(--font-sans)",
@@ -56,10 +68,10 @@ export function TopNav() {
               fontWeight: 500,
             }}
           >
-            Sign in
+            GitHub
           </a>
           <a
-            href="#"
+            href="#quickstart"
             className="bg-primary text-on-primary hover:bg-primary-active transition-colors rounded-md px-5 py-2.5 h-10 flex items-center"
             style={{
               fontFamily: "var(--font-sans)",
@@ -67,7 +79,7 @@ export function TopNav() {
               fontWeight: 500,
             }}
           >
-            Try Claude
+            Get Started
           </a>
         </div>
 
@@ -115,7 +127,7 @@ export function TopNav() {
           {navLinks.map((link) => (
             <a
               key={link}
-              href="#"
+              href={`#${link.toLowerCase()}`}
               className="text-muted hover:text-ink transition-colors"
               style={{
                 fontFamily: "var(--font-sans)",
@@ -128,18 +140,7 @@ export function TopNav() {
           ))}
           <hr className="border-hairline" />
           <a
-            href="#"
-            className="text-ink"
-            style={{
-              fontFamily: "var(--font-sans)",
-              fontSize: "16px",
-              fontWeight: 500,
-            }}
-          >
-            Sign in
-          </a>
-          <a
-            href="#"
+            href="#quickstart"
             className="bg-primary text-on-primary rounded-md px-5 py-3 text-center"
             style={{
               fontFamily: "var(--font-sans)",
@@ -147,7 +148,7 @@ export function TopNav() {
               fontWeight: 500,
             }}
           >
-            Try Claude
+            Get Started
           </a>
         </div>
       )}

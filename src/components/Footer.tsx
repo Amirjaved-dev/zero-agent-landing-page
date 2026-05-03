@@ -2,20 +2,20 @@ import { SpikeMark } from "./SpikeMark";
 
 const footerSections = [
   {
-    title: "Product",
-    links: ["Claude for individuals", "Claude for teams", "Claude for enterprise", "Claude Code", "Pricing", "API"],
+    title: "Framework",
+    links: ["@zero-agents/core", "SelfEvolvingAgent", "ToolRegistry", "EvolutionEngine", "Sandbox", "Storage"],
   },
   {
-    title: "Company",
-    links: ["About us", "Research", "Careers", "News", "Blog", "Safety"],
+    title: "Integrations",
+    links: ["0G Storage", "0G Compute", "ENS Identity", "Gensyn AXL", "OpenAI Fallback"],
   },
   {
     title: "Resources",
-    links: ["Documentation", "API reference", "Status", "Security", "Trust center", "Support"],
+    links: ["Quickstart", "API Reference", "Architecture", "Demo Agent", "Dashboard"],
   },
   {
-    title: "Legal",
-    links: ["Terms of service", "Privacy policy", "Cookie policy", "Acceptable use policy", "BAA"],
+    title: "Community",
+    links: ["GitHub", "ETHGlobal Open Agents", "Discord", "Contributing"],
   },
 ];
 
@@ -29,7 +29,16 @@ export function Footer() {
             className="text-on-dark"
             style={{ fontFamily: "var(--font-serif)", fontSize: "20px" }}
           >
-            Anthropic
+            ZeroAgent
+          </span>
+          <span
+            className="text-on-dark-soft ml-2"
+            style={{
+              fontFamily: "var(--font-sans)",
+              fontSize: "13px",
+            }}
+          >
+            Self-evolving agents with 0G storage
           </span>
         </div>
 
@@ -77,23 +86,18 @@ export function Footer() {
               fontWeight: 400,
             }}
           >
-            &copy; 2025 Anthropic. All rights reserved.
+            &copy; 2025 ZeroAgent. MIT License. Built for ETHGlobal Open Agents.
           </p>
-          <div className="flex items-center gap-5">
-            {["X", "LinkedIn", "GitHub"].map((social) => (
-              <a
-                key={social}
-                href="#"
-                className="text-on-dark-soft hover:text-on-dark transition-colors"
-                style={{
-                  fontFamily: "var(--font-sans)",
-                  fontSize: "13px",
-                  fontWeight: 500,
-                }}
-              >
-                {social}
-              </a>
-            ))}
+          <div className="flex items-center gap-2">
+            <span
+              className="text-on-dark-soft"
+              style={{
+                fontFamily: "var(--font-mono)",
+                fontSize: "12px",
+              }}
+            >
+              npm i @zero-agents/core
+            </span>
           </div>
         </div>
       </div>

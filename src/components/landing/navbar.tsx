@@ -15,7 +15,6 @@ export default function Navbar() {
         <div className="hidden md:flex items-center gap-8">
           <a href="#features" className="font-sans text-[16px] text-olive-gray hover:text-near-black transition-colors">How it works</a>
           <a href="#agents" className="font-sans text-[16px] text-olive-gray hover:text-near-black transition-colors">Agents</a>
-          <a href="#pricing" className="font-sans text-[16px] text-olive-gray hover:text-near-black transition-colors">Pricing</a>
           <a href="#faq" className="font-sans text-[16px] text-olive-gray hover:text-near-black transition-colors">FAQ</a>
         </div>
         <div className="flex items-center gap-4">

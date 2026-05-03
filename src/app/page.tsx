@@ -10,7 +10,6 @@ import Hero from '@/components/landing/hero';
 import Features from '@/components/landing/features';
 import OurAgents from '@/components/landing/our-agents';
 import AgentFlow from '@/components/landing/agent-flow';
-import Pricing from '@/components/landing/pricing';
 import FAQ from '@/components/landing/faq';
 import CTA from '@/components/landing/cta';
 import Footer from '@/components/landing/footer';
@@ -30,7 +29,6 @@ export default function Home() {
       <Features />
       <OurAgents />
       <AgentFlow />
-      <Pricing />
       <FAQ />
       <CTA />
       <Footer />

@@ -35,7 +35,6 @@ export default function Footer() {
               <nav className="flex flex-col gap-4">
                 <a href="#features" className="font-sans text-[15px] text-muted-foreground hover:text-primary transition-colors duration-200">Features</a>
                 <a href="#agents" className="font-sans text-[15px] text-muted-foreground hover:text-primary transition-colors duration-200">Modules</a>
-                <a href="#pricing" className="font-sans text-[15px] text-muted-foreground hover:text-primary transition-colors duration-200">Pricing</a>
                 <a href="#faq" className="font-sans text-[15px] text-muted-foreground hover:text-primary transition-colors duration-200">FAQ</a>
               </nav>
             </div>

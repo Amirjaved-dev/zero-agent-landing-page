@@ -13,7 +13,7 @@ export function CtaBandCoral() {
               letterSpacing: "-0.3px",
             }}
           >
-            Ready to think deeper?
+            Build agents that evolve
           </h2>
           <p
             className="text-on-primary opacity-90 max-w-md"
@@ -24,20 +24,33 @@ export function CtaBandCoral() {
               lineHeight: 1.55,
             }}
           >
-            Join millions of people who use Claude to write, analyze, and create.
-            Free to start, powerful enough for anything.
+            ZeroAgent is an open-source TypeScript framework. Start with zero
+            tools. Let your agents write their own capabilities.
           </p>
-          <a
-            href="#"
-            className="bg-canvas text-ink hover:bg-surface-cream-strong transition-colors rounded-md px-5 py-2.5 h-10 inline-flex items-center"
-            style={{
-              fontFamily: "var(--font-sans)",
-              fontSize: "14px",
-              fontWeight: 500,
-            }}
-          >
-            Try Claude for free
-          </a>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="#"
+              className="bg-canvas text-ink hover:bg-surface-cream-strong transition-colors rounded-md px-5 py-2.5 h-10 inline-flex items-center"
+              style={{
+                fontFamily: "var(--font-sans)",
+                fontSize: "14px",
+                fontWeight: 500,
+              }}
+            >
+              npm i @zero-agents/core
+            </a>
+            <a
+              href="#"
+              className="bg-on-primary/15 text-on-primary border border-on-primary/30 hover:bg-on-primary/25 transition-colors rounded-md px-5 py-2.5 h-10 inline-flex items-center"
+              style={{
+                fontFamily: "var(--font-sans)",
+                fontSize: "14px",
+                fontWeight: 500,
+              }}
+            >
+              Star on GitHub
+            </a>
+          </div>
         </div>
       </div>
     </section>
