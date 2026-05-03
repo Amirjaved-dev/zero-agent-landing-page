@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useRef } from 'react';
-import Link from 'next/link';
 import { ShimmerButton } from "@/components/ui/shimmer-button";
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
@@ -56,17 +55,18 @@ export default function CTA() {
           Stop building agents that forget.
         </h2>
         <p className="font-sans text-lg md:text-xl text-muted-foreground mb-12 max-w-2xl mx-auto leading-relaxed cta-sub">
-          Zero Agent gives your AI agents memory, strategy, and self-improvement.
-          Every run makes them smarter. Start with one line of code.
+          Zero Agent gives your AI agents memory, strategy, and self-improvement — 
+          all in ~13 composable TypeScript modules. MIT licensed, works offline, 
+          production-ready on day one.
         </p>
         <div className="flex justify-center cta-btn relative z-10 min-h-[48px]">
-          <Link href="/register">
+          <a href="https://github.com/Amirjaved-dev/zero-agents" target="_blank" rel="noopener noreferrer">
             <ShimmerButton className="shadow-2xl" background="var(--primary)" shimmerColor="#ffffff" borderRadius="12px">
               <span className="font-sans text-base font-medium text-primary-foreground px-3 py-1 relative z-10">
                 Get Started Free
               </span>
             </ShimmerButton>
-          </Link>
+          </a>
         </div>
       </div>
     </section>

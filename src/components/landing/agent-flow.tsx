@@ -15,31 +15,31 @@ const phases = [
     icon: Database,
     title: "1. Receive Task",
     module: "SelfEvolvingAgent",
-    description: "A task request comes in through handleTask() or run(). The agent begins by searching its Tool Registry and Experience Memory for relevant context.",
+    description: "A TaskRequest comes in through handleTask() or run(). The agent detects trivial chat (greetings, capability questions) and responds directly. Otherwise it begins by searching ToolRegistry and ExperienceMemory for relevant context via term-extraction similarity search.",
   },
   {
     icon: BrainCircuit,
     title: "2. Select Strategy",
-    module: "Strategy Adapter",
-    description: "Analyzes past experiences and available tools to choose: reuse an existing tool, generate a new one, improve a failed one, delegate to another agent, or reject.",
+    module: "StrategyAdapter",
+    description: "Analyzes past experiences (quality ≥80 = reuse, same tool failed = improve) and available tools against the task query. Returns one of 5 strategies with confidence 0.6–0.9. Tools below 50% success rate auto-trigger regeneration instead of reuse.",
   },
   {
     icon: Cpu,
     title: "3. Generate or Reuse",
-    module: "Evolution Engine",
-    description: "If no tool exists, generates one via LLM (0G Compute or OpenAI). If a tool exists and past runs were successful, reuses it directly.",
+    module: "EvolutionEngine",
+    description: "If no tool matches or strategy says generate: EvolutionEngine calls ToolGenerator which tries 0G Compute broker first (decentralized LLM), then falls back to OpenAI gpt-4o-mini. Each attempt gets sandboxed, evaluated at 70% threshold, up to 3 retries with iterative feedback.",
   },
   {
     icon: Wrench,
     title: "4. Execute & Improve",
-    module: "Tool Improver + Sandbox",
-    description: "Runs the tool in an isolated VM sandbox. If it fails, attempts improvement — generates a better variant, evaluates it, and swaps it in.",
+    module: "ToolSandbox + ToolImprover",
+    description: "Runs the tool in isolated-vm sandbox (16MB memory limit, fetch bridge, dangerous globals nullified). If execution fails AND tool exists: ToolImprover generates semver-bumped improved variant → evaluate → persist → re-execute. All concurrent writes are serialized via promise-chain locks.",
   },
   {
     icon: RefreshCcw,
     title: "5. Reflect & Store",
-    module: "Reflection Engine + Memory",
-    description: "Deterministic post-task analysis produces quality scores, learning notes, and strategy hints. Everything is stored as a structured ExperienceRecord.",
+    module: "ReflectionEngine + ExperienceMemory",
+    description: "Deterministic reflection produces quality score (base 80 +10 tool bonus +5 speed bonus), what worked/failed, improvementNeeded flag, memory note, and recommended next strategy — all without external API calls. Result truncated to 500 chars and stored as an ExperienceRecord with DJB2 hash-based ID.",
   },
 ];
 
@@ -78,8 +78,8 @@ export default function AgentFlow() {
           The Self-Evolving Loop
         </h2>
         <p className="font-sans text-[20px] leading-[1.60] text-muted-foreground mt-4">
-          Watch how Zero Agent transforms every task into learning. From initial request 
-          to stored experience — each run makes the agent smarter.
+          From task receipt to stored experience — every run makes your agent smarter.
+          13 composable modules, 0 external API dependencies for reflection.
         </p>
       </div>
 

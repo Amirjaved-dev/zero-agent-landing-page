@@ -19,7 +19,7 @@ export default function Navbar() {
         </div>
         <div className="flex items-center gap-4">
           <ThemeToggle />
-          <Link href="/register">
+          <Link href="https://github.com/Amirjaved-dev/zero-agents">
             <ShimmerButton className="shadow-2xl h-[40px]" background="var(--primary)" shimmerColor="var(--primary)" borderRadius="12px">
               <span className="font-sans text-[15px] font-medium text-white">
                 Get Started

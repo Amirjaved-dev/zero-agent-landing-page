@@ -4,8 +4,8 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { SparklesText } from "@/components/ui/sparkles-text";
 import { 
-  BrainCircuit, 
   Database,
+  BrainCircuit,
   Cpu,
   Wrench,
   RefreshCcw,
@@ -16,38 +16,38 @@ const agents = [
   {
     icon: Database,
     name: "Experience Memory",
-    description: "Stores structured records of every task outcome — strategy used, quality score, reflection notes, and what to do differently next time.",
-    capabilities: ["Task History", "Quality Scoring", "Pattern Recognition"],
+    description: "Stores structured ExperienceRecords with DJB2 hash-based IDs. Each record includes task, strategy, tool used, quality score (0–100 deterministic), reflection data, and memory note. Supports local JSON or optional 0G Storage persistence. Similarity search uses term extraction with 26 stop words.",
+    capabilities: ["Task History", "Quality Scoring", "Pattern Recognition", "0G Persistence"],
   },
   {
     icon: BrainCircuit,
     name: "Strategy Adapter",
-    description: "Analyzes past experiences and available tools before each run to pick the optimal approach — reuse, generate, improve, delegate, or reject.",
-    capabilities: ["Decision Engine", "Context-Aware", "Zero Waste"],
+    description: "Selects from 5 strategies using term-extraction similarity search. Confidence ranges 0.6–0.9. Reuse is preferred when past quality score ≥80 with matching tool. Improvement triggers when same tool previously failed. Tools below 50% success rate auto-trigger regeneration.",
+    capabilities: ["5 Strategies", "Confidence Scoring", "Term Extraction", "Zero Waste"],
   },
   {
     icon: Cpu,
     name: "Evolution Engine",
-    description: "Generates new tools from scratch when no existing tool fits. Uses LLM inference via 0G Compute or OpenAI, then sandbox-tests and evaluates.",
-    capabilities: ["LLM Generation", "Sandbox Testing", "Auto-Evaluation"],
+    description: "Generates tools via LLM through 0G Compute (decentralized) or OpenAI gpt-4o-mini fallback. Runs up to 3 attempts with iterative feedback on failure. Each tool must pass sandbox evaluation at 70% threshold. Temperature locked at 0.2 for deterministic output.",
+    capabilities: ["0G Compute", "OpenAI Fallback", "Sandbox Testing", "Auto-Evaluation"],
   },
   {
     icon: Wrench,
     name: "Tool Improver",
-    description: "Takes a failed tool and creates an improved variant. Runs through sandbox evaluation and only persists if it passes quality thresholds.",
-    capabilities: ["Auto-Healing", "Conservative Updates", "Quality Gates"],
+    description: "Takes failed tools and generates improved versions via LLM with proper semver patch bumping (1.0.0 → 1.0.1). Sends original code + error reason as context. Improved tools must pass sandbox eval before persisting. Conservative — only keeps proven improvements.",
+    capabilities: ["Semver Patching", "LLM Improvement", "Quality Gates", "Conservative Updates"],
   },
   {
     icon: RefreshCcw,
     name: "Reflection Engine",
-    description: "Turns every completed task into structured learning data — deterministic post-task analysis without external API calls.",
-    capabilities: ["Post-Task Analysis", "Learning Data", "Strategy Hints"],
+    description: "Deterministic post-task analysis with zero API calls. Base score: 80 (+10 if tool used, +5 if under 5s). Detects failures by checking output for 'error' key. Flags improvementNeeded when score <70 or task failed. Recommends next strategy automatically.",
+    capabilities: ["No API Needed", "Structured Learning", "Strategy Hints", "Score 0-100"],
   },
   {
     icon: Globe,
-    name: "Identity & Comms",
-    description: "ENS-based on-chain identity for agent discovery, plus Gensyn AXL for P2P task delegation and tool sharing between agents.",
-    capabilities: ["ENS Identity", "AXL P2P", "Agent Discovery"],
+    name: "Identity & Communications",
+    description: "ENS identity manager writes 5 text records on Sepolia (description, capabilities, toolRegistry, axlPeerId, url). AXL client enables P2P task delegation between agents with message deduplication (1,000 entry FIFO) and request-response correlation via polling.",
+    capabilities: ["ENS Sepolia", "Gensyn AXL P2P", "Agent Discovery", "On-Chain Profile"],
   }
 ];
 
@@ -99,8 +99,8 @@ export default function OurAgents() {
             Framework <SparklesText sparklesCount={5} className="font-serif text-section-heading tracking-tight text-foreground h-[62px]">Modules</SparklesText>
           </h2>
           <p className="font-sans text-[20px] leading-[1.60] text-muted-foreground">
-            Six composable modules that work together to create agents that learn from experience, 
-            adapt their strategy, and improve their own tools — all without human intervention.
+            13 composable modules that work together to create self-evolving agents. 
+            MIT licensed, fully offline-capable, and built for production.
           </p>
         </motion.div>
 

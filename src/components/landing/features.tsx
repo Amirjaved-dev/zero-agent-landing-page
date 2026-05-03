@@ -11,31 +11,31 @@ const features = [
   {
     id: 'memory',
     heading: 'Agents that remember every task.',
-    sub: 'Experience Memory stores structured records of every run — what worked, what failed, quality scores, and strategy notes. Your agent never starts from zero.',
+    sub: 'Experience Memory stores structured records of every run — strategy used, tool name, quality score (0–100, computed deterministically without API calls), reflection data, and memory notes. Uses DJB2 hash-based IDs for deduplication. Your agent never starts from zero.',
     align: 'left',
   },
   {
     id: 'strategy',
     heading: 'Picks the right approach before acting.',
-    sub: 'Strategy Adapter analyzes past experiences and available tools to choose between reuse, generation, improvement, delegation, or rejection — no wasted compute.',
+    sub: 'Strategy Adapter analyzes past experiences and available tools using term-extraction similarity search across 26 stop words. Confidence ranges from 0.6 (nothing found) to 0.9 (proven high-quality reuse). Five strategies: reuse, generate, improve, delegate via AXL, or reject.',
     align: 'right',
   },
   {
     id: 'generate',
     heading: 'Generates tools when none exist.',
-    sub: 'When no tool fits the task, EvolutionEngine creates one from scratch using LLM inference, sandbox-tests it, evaluates quality, and saves it to the registry.',
+    sub: 'EvolutionEngine creates tools via LLM inference through 0G Compute (decentralized) or OpenAI fallback. Each generated tool goes through sandbox testing with a 70% pass threshold, up to 3 retry attempts with iterative feedback. Temperature locked at 0.2 for deterministic output.',
     align: 'left',
   },
   {
     id: 'improve',
     heading: 'Auto-improves failed tools.',
-    sub: 'ToolImprover takes a failed tool, generates an improved variant, runs it through sandbox evaluation, and only keeps it if it passes — conservative by design.',
+    sub: 'ToolImprover takes a failed tool, sends its code + error reason to the LLM, gets back an improved version with proper semver patch bumping (1.0.0 → 1.0.1), runs it through sandbox evaluation, and only persists if it passes quality gates. Conservative by design.',
     align: 'right',
   },
   {
     id: 'identity',
-    heading: 'ENS-native agent identity.',
-    sub: 'Every agent gets an on-chain identity through ENS text records. Capabilities, tool registry pointers, and peer IDs — discoverable and verifiable.',
+    heading: 'ENS-native agent identity on Sepolia.',
+    sub: 'Every agent gets on-chain identity through 5 ENS text records under the zeroagent.* namespace — description, capabilities (JSON array), tool registry pointer (0G root hash), AXL peer ID, and project URL. Auto-detects wallet ENS name via reverse lookup.',
     align: 'center',
   },
 ];
@@ -53,9 +53,9 @@ function MemoryVisual() {
     <div className="bg-card border border-border rounded-2xl p-6 space-y-4 w-full max-w-[380px]">
       <div className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Experience Memory</div>
       <div className="space-y-2.5">
-        {experiences.map((exp, idx) => (
+        {experiences.map((exp) => (
           <div
-            key={idx}
+            key={exp.task}
             className={`flex items-center gap-3 px-3 py-2.5 rounded-lg ${
               exp.status === 'success' ? 'bg-emerald-500/5' :
               exp.status === 'improved' ? 'bg-primary/5' :
@@ -147,7 +147,7 @@ function GenerateVisual() {
             Generate
           </div>
           <p className="font-sans text-sm text-muted-foreground leading-relaxed">
-            LLM generates a new tool from task description. Uses 0G Compute or OpenAI fallback.
+            LLM generates a self-contained async execute() function. Tries 0G Compute first, falls back to OpenAI gpt-4o-mini. Temperature: 0.2.
           </p>
         </div>
 
@@ -157,14 +157,14 @@ function GenerateVisual() {
             Sandbox & Evaluate
           </div>
           <p className="font-sans text-sm text-muted-foreground leading-relaxed">
-            Tool runs in isolated VM sandbox. Evaluated against test cases with a 0.7+ pass threshold.
+            Runs in isolated-vm (16MB limit). Evaluated against LLM-generated test cases. Pass threshold: 70%.
           </p>
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           {[
-            { label: 'Sandbox', items: ['isolated-vm', 'Node vm fallback'] },
-            { label: 'Threshold', items: ['Score ≥ 0.7', 'Max 3 retries'] },
+            { label: 'Max Attempts', items: ['3 retries', 'Iterative feedback'] },
+            { label: 'Timeout', items: ['120s hard limit', '30s per test case'] },
           ].map((block) => (
             <div key={block.label} className="rounded-xl bg-background border border-border p-3.5 space-y-2">
               <div className="text-[10px] font-semibold text-muted-foreground uppercase tracking-wider">{block.label}</div>
@@ -203,16 +203,16 @@ function ImproveVisual() {
       <div className="flex items-center justify-between">
         <div className="text-xs font-medium text-muted-foreground uppercase tracking-wider">Tool Improver</div>
         <span className="text-[11px] font-medium bg-amber-500/10 text-amber-600 dark:text-amber-400 px-2.5 py-0.5 rounded-full">
-          Auto-Heal
+          Semver Patch
         </span>
       </div>
 
       <div className="space-y-2">
-        {tools.map((tool, idx) => (
+        {tools.map((tool) => (
           <button
             key={tool.name}
             type="button"
-            onClick={() => toggle(idx)}
+            onClick={() => toggle(tools.indexOf(tool))}
             className={`w-full flex items-center gap-3 px-3.5 py-3 rounded-xl border transition-all duration-200 cursor-pointer group ${
               tool.improved
                 ? 'bg-primary/5 border-primary/20'
@@ -246,11 +246,6 @@ function ImproveVisual() {
                 {tool.name}
               </div>
             </div>
-            {tool.improved && (
-              <span className="text-[10px] font-medium bg-primary/10 text-primary px-1.5 py-0.5 rounded">
-                v2
-              </span>
-            )}
           </button>
         ))}
       </div>
@@ -278,7 +273,8 @@ function IdentityVisual() {
             On-Agent Identity
           </h4>
           <p className="font-sans text-sm text-muted-foreground leading-relaxed">
-            Public ENS text records store agent description, capabilities, tool registry pointer, AXL peer ID, and project URL.
+            Public ENS text records on Sepolia store agent description, capabilities, 
+            tool registry pointer (0G root hash), AXL peer ID, and project URL.
           </p>
 
           <div className="rounded-xl bg-background border border-border p-4 space-y-3">
@@ -289,15 +285,15 @@ function IdentityVisual() {
             <div className="space-y-1.5 text-sm text-muted-foreground">
               <div className="flex items-center gap-2">
                 <span className="w-1 h-1 rounded-full bg-primary shrink-0" aria-hidden="true" />
-                Description &amp; Capabilities
+                description &amp; capabilities
               </div>
               <div className="flex items-center gap-2">
                 <span className="w-1 h-1 rounded-full bg-primary shrink-0" aria-hidden="true" />
-                Tool Registry Pointer (0G)
+                zeroagent.toolRegistry (0G)
               </div>
               <div className="flex items-center gap-2">
                 <span className="w-1 h-1 rounded-full bg-accent shrink-0" aria-hidden="true" />
-                <span className="text-accent font-medium">AXL Peer ID for P2P comms</span>
+                <span className="text-accent font-medium">zeroagent.axlPeerId (P2P)</span>
               </div>
             </div>
           </div>
@@ -307,7 +303,7 @@ function IdentityVisual() {
       <div className="flex items-center justify-center gap-6 text-xs text-muted-foreground">
         <span className="inline-flex items-center gap-1.5">
           <img src="https://cdn.simpleicons.org/ethereum/627eea" alt="" className="w-4 h-4" />
-          Ethereum / ENS
+          Ethereum / Sepolia
         </span>
         <span className="w-px h-3 bg-border" aria-hidden="true" />
         <span className="inline-flex items-center gap-1.5">

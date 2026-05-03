@@ -7,27 +7,27 @@ import { Plus, Minus } from 'lucide-react';
 const faqs = [
   {
     q: "What makes Zero Agent different from other agent frameworks?",
-    a: "Most agent frameworks ship with a fixed set of tools. Zero Agent separates tool memory from experience memory — your agents remember what strategy worked, which tools failed, and what to do differently next time. They can generate new tools, improve broken ones, and adapt their approach without human intervention.",
+    a: "Most agent frameworks ship with a fixed set of tools — if the tool doesn't fit, the agent fails or hallucinates. Zero Agent separates tool memory from experience memory. Your agents remember what strategy worked (confidence 0.6–0.9), which tools failed, and what to do differently. They generate new tools when needed, auto-improve broken ones, and adapt their approach across 5 strategies — all without human intervention.",
   },
   {
     q: "How does the experience memory work?",
-    a: "Every task run produces a structured ExperienceRecord stored locally as JSON (or optionally on 0G Storage). Each record includes the task description, strategy chosen, tool used, quality score (0-100), reflection data, and a memory note for future runs. The StrategyAdapter uses this history to pick better approaches over time.",
+    a: "Every task run produces a structured ExperienceRecord stored as local JSON (or optionally on 0G Storage). Each record includes: task description, strategy chosen, tool used, quality score (0–100, computed deterministically), reflection data (what worked/failed/improvement needed), and a memory note for future runs. The StrategyAdapter uses term-extraction similarity search against past records to pick better approaches over time. Results are truncated to 500 characters for efficient storage.",
   },
   {
     q: "What is the Tool Improver and when does it run?",
-    a: "ToolImprover automatically creates an improved variant of a failed tool. It generates a new version using LLM inference, runs it through sandbox evaluation, and only persists it if it passes quality thresholds. This is conservative by design — improvements are only kept after they prove themselves.",
+    a: "ToolImprover automatically creates an improved variant when an existing tool fails execution OR when post-task reflection flags improvementNeeded. It sends the original code + failure reason to the LLM, gets back an improved version with proper semver patch bumping (e.g., 1.0.0 → 1.0.1), runs it through sandbox evaluation, and only persists it if it passes the 70% quality threshold. This is conservative by design — improvements are only kept after they prove themselves.",
   },
   {
     q: "Do I need 0G, ENS, or AXL to use Zero Agent?",
-    a: "No. The framework works fully offline with local JSON storage, Node.js VM sandboxing, and no external dependencies. 0G Storage/Compute, ENS identity, and AXL communication are opt-in integrations for production deployments that want decentralized persistence and P2P capabilities.",
+    a: "No. Every integration has a working offline/local path: local JSON storage for experiences and tools, Node.js VM sandboxing, no external dependencies required, and simulated AXL fallback for demo mode. 0G Storage/Compute, ENS identity (Sepolia), and Gensyn AXL P2P communication are opt-in integrations activated via a single private key. The framework works fully offline for development and evaluation.",
   },
   {
-    q: "What languages and runtimes does Zero Agent support?",
-    a: "ZeroAgent is written in TypeScript for Node.js 20+. Generated tools are also TypeScript that execute in an isolated VM sandbox (with explicit fallback to Node's vm module). The framework itself is a library you import into any TypeScript or JavaScript project.",
+    q: "How secure is the sandbox? What stops generated code from doing bad things?",
+    a: "The default sandbox uses isolated-vm with a 16MB memory limit. Generated code goes through 6 layers of security: (1) dangerous global nullification (require, process, eval, Function all removed), (2) fetch bridge serialization through JSON ExternalCopy, (3) hostname allowlist filtering, (4) response size capped at 1MB, (5) per-request timeout (default 3s), and (6) 14 import-safety regex patterns that block require(), child_process, eval, Proxy, __proto__, and more. Tool sharing between agents via AXL runs the same safety checks before accepting foreign code.",
   },
   {
-    q: "Is Zero Agent open source?",
-    a: "Yes. The @zero-agents/core package is MIT licensed and free to use forever. Cloud integrations (0G, hosted services) have separate pricing for teams that need managed infrastructure.",
+    q: "What languages does Zero Agent support? How do I install it?",
+    a: "ZeroAgent is written in TypeScript for Node.js 20+. It's distributed as the @zero-agents/core npm package (MIT licensed, free forever). Generated tools are also TypeScript that execute in the isolated VM sandbox. Install with: npm install @zero-agents/core. Create an agent in 5 lines: new SelfEvolvingAgent({ name: 'my-agent', capabilities: ['research'], openAiKey: process.env.OPENAI_API_KEY }).then(agent => agent.run('Fetch the ETH price')). No paid tier required — the core framework is fully open source.",
   }
 ];
 

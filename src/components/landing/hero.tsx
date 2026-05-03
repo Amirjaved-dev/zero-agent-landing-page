@@ -138,26 +138,28 @@ export default function Hero() {
             </span>
           </h1>
           <p className="font-sans text-[15px] md:text-base text-muted-foreground leading-relaxed max-w-xl mx-auto hero-sub">
-            Zero Agent is a memory-driven framework for self-evolving AI agents.
+            Zero Agent is a memory-driven TypeScript framework for self-evolving AI agents.
             It remembers every task, reuses what worked, improves what failed,
             and adapts its strategy — automatically.
           </p>
         </div>
 
         <div className="flex flex-row items-center justify-center gap-3 mb-14 hero-cta">
-          <Link href="/register">
+          <Link href="https://github.com/Amirjaved-dev/zero-agents">
             <ShimmerButton className="shadow-2xl min-h-[50px]" background="var(--primary)" shimmerColor="#ffffff" borderRadius="12px">
               <span className="font-sans text-base font-medium text-primary-foreground px-4">
                 Start Building
               </span>
             </ShimmerButton>
           </Link>
-          <button
-            type="button"
-            className="font-sans bg-card text-foreground px-7 py-3.5 rounded-lg shadow-ring-warm hover:shadow-hover-ring transition-shadow text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-transparent min-h-[48px]"
+          <a
+            href="https://github.com/Amirjaved-dev/zero-agents"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-sans bg-card text-foreground px-7 py-3.5 rounded-lg shadow-ring-warm hover:shadow-hover-ring transition-shadow text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-transparent min-h-[48px] inline-flex items-center"
           >
             Read the docs &rarr;
-          </button>
+          </a>
         </div>
       </div>
     </section>

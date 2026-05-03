@@ -13,7 +13,6 @@ import AgentFlow from '@/components/landing/agent-flow';
 import FAQ from '@/components/landing/faq';
 import CTA from '@/components/landing/cta';
 import Footer from '@/components/landing/footer';
-import TextHoverEffectDemo from '@/components/text-hover-effect-demo';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -32,7 +31,6 @@ export default function Home() {
       <FAQ />
       <CTA />
       <Footer />
-      <TextHoverEffectDemo />
     </main>
   );
 }
